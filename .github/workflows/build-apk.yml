@@ -10,7 +10,7 @@ on:
 
 jobs:
   build:
-    name: Gerar APK de Depuracao (Debug)
+    name: Gerar APK Gabriel TV F1
     runs-on: ubuntu-latest
 
     steps:
@@ -31,6 +31,16 @@ jobs:
 
       - name: 📦 Instalar Dependencias
         run: npm ci
+
+      # IMPORTANTE: prepara os arquivos antes do Capacitor
+      - name: 🔄 Preparar arquivos do aplicativo
+        run: npm run build
+
+      - name: 🔍 Verificar arquivos publicados
+        run: |
+          test -f www/index.html
+          echo "Arquivos encontrados em www:"
+          find www -maxdepth 3 -type f | head -100
 
       - name: 🎨 Gerar Icones Personalizados
         run: |
