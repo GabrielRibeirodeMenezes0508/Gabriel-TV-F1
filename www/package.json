@@ -1,0 +1,29 @@
+{
+  "name": "gabriel-tv-f1---vers-o-finall---full-front-end",
+  "version": "1.0.0",
+  "description": "O **Gabriel TV F1** é um projeto web desenvolvido para reunir conteúdos relacionados à Fórmula 1 em um único lugar. A plataforma permite navegar por diferentes temporadas da categoria, encontrar Grandes Prêmios e acessar páginas dedicadas às corridas.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node build.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GabrielRibeirodeMenezes0508/Gabriel-TV-F1.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/GabrielRibeirodeMenezes0508/Gabriel-TV-F1/issues"
+  },
+  "homepage": "https://github.com/GabrielRibeirodeMenezes0508/Gabriel-TV-F1#readme",
+  "devDependencies": {
+    "@capacitor/cli": "^8.6.2",
+    "@capacitor/core": "^8.6.2"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.6.2"
+  }
+}
