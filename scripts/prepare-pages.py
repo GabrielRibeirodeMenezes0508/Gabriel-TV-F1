@@ -3,41 +3,34 @@ from pathlib import Path
 import shutil
 import re
 
-BASE = "Gabriel-TV-F1"
 ROOT = Path.cwd()
 DIST = ROOT / "dist"
+BASE = "/Gabriel-TV-F1"
 
-# Limpa a publicação anterior
 if DIST.exists():
     shutil.rmtree(DIST)
 
-# Copia o projeto sem alterar os arquivos originais
 shutil.copytree(
     ROOT,
     DIST,
     ignore=shutil.ignore_patterns(
-        ".git",
-        ".github",
-        "dist",
-        "node_modules",
-        ".vercel"
+        ".git", ".github", "dist",
+        "node_modules", ".vercel"
     )
 )
 
-# Adapta os caminhos absolutos somente na cópia publicada
+# Corrige caminhos absolutos nos arquivos publicados
 pattern = re.compile(
-    r"""(["'(])/(?!/|Gabriel-TV-F1/)"""
+    r"""(?P<prefix>["'(])/(?P<path>(?:css|img|html|js)/)"""
 )
 
-for extension in (".html", ".css", ".js"):
-    for file in DIST.rglob(f"*{extension}"):
+for ext in (".html", ".css", ".js"):
+    for file in DIST.rglob(f"*{ext}"):
         content = file.read_text(encoding="utf-8")
-
         content = pattern.sub(
-            rf"\1/{BASE}/",
+            lambda m: m.group("prefix") + BASE + "/" + m.group("path"),
             content
         )
-
         file.write_text(content, encoding="utf-8")
 
-print("Projeto preparado para o GitHub Pages!")
+print("Caminhos adaptados:", BASE)
