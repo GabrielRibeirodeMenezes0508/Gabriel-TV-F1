@@ -3,41 +3,67 @@ from pathlib import Path
 import shutil
 import re
 
-BASE = "Gabriel-TV-F1"
-ROOT = Path.cwd()
-DIST = ROOT / "dist"
+# Diretório principal do projeto
+ROOT = Path(__file__).resolve().parent.parent
 
-# Limpa a publicação anterior
+DIST = ROOT / "dist"
+WWW = ROOT / "www"
+BASE = "/Gabriel-TV-F1"
+
+# Arquivos e pastas ignorados
+IGNORE = shutil.ignore_patterns(
+    ".git",
+    ".github",
+    "dist",
+    "www",
+    "node_modules",
+    ".vercel",
+    "__pycache__"
+)
+
+# 1. Sincroniza todo o projeto com www
+if WWW.exists():
+    shutil.rmtree(WWW)
+
+shutil.copytree(
+    ROOT,
+    WWW,
+    ignore=IGNORE
+)
+
+print("Todos os arquivos foram sincronizados com www!")
+
+# 2. Remove a pasta dist anterior
 if DIST.exists():
     shutil.rmtree(DIST)
 
-# Copia o projeto sem alterar os arquivos originais
+# 3. Copia o projeto para dist
 shutil.copytree(
     ROOT,
     DIST,
-    ignore=shutil.ignore_patterns(
-        ".git",
-        ".github",
-        "dist",
-        "node_modules",
-        ".vercel"
-    )
+    ignore=IGNORE
 )
 
-# Adapta os caminhos absolutos somente na cópia publicada
+# 4. Corrige caminhos absolutos nos arquivos publicados
 pattern = re.compile(
-    r"""(["'(])/(?!/|Gabriel-TV-F1/)"""
+    r"""(?P<prefix>["'(])/(?P<path>(?:css|img|html|js)/)"""
 )
 
-for extension in (".html", ".css", ".js"):
-    for file in DIST.rglob(f"*{extension}"):
+for ext in (".html", ".css", ".js"):
+    for file in DIST.rglob(f"*{ext}"):
         content = file.read_text(encoding="utf-8")
 
         content = pattern.sub(
-            rf"\1/{BASE}/",
+            lambda m: (
+                m.group("prefix")
+                + BASE
+                + "/"
+                + m.group("path")
+            ),
             content
         )
 
         file.write_text(content, encoding="utf-8")
 
-print("Projeto preparado para o GitHub Pages!")
+print("Caminhos adaptados:", BASE)
+print("Processo finalizado com sucesso!")
